@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#741b32">
+    <title>Selig Hotel Moshi | Digital Menu</title>
+
+    <!-- All styling lives in style.css (hero image: see IMAGE POINT #1 inside it) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===================== TOP HEADER ===================== -->
+    <header class="top">
+        <div class="brand">
+            SELIG HOTEL
+            <small>MOSHI · TANZANIA</small>
+        </div>
+        <a href="#menu">EXPLORE MENU</a>
+    </header>
+
+
+    <!-- ===================== HERO BANNER =====================
+         >>> IMAGE POINT #1 - HERO BACKGROUND <<<
+         The hero photo is set in style.css, inside the ".hero" rule.
+         Search for "IMAGE POINT #1" in style.css. -->
+    <section class="hero">
+        <div>
+            <div style="letter-spacing:.25em;font-size:11px;color:#e8cfae">A TASTE OF SELIG</div>
+            <h1>Good food. Good moments.</h1>
+            <div class="goldline"></div>
+            <p>Explore our menu and order directly through WhatsApp.</p>
+        </div>
+    </section>
+
+
+    <!-- ===================== MENU AREA =====================
+         The category tabs and every menu card (with its photo box)
+         are created automatically by script.js.
+         >>> IMAGE POINTS #3 and #4 are in script.js <<< -->
+    <main class="wrap" id="menu">
+        <div class="intro">
+            <div>
+                <h2>Our Menu</h2>
+                <p>Freshly prepared favourites and refreshments.</p>
+            </div>
+            <input id="search" class="search" placeholder="Search menu items…">
+        </div>
+
+        <nav class="cats" id="cats"></nav>
+
+        <div id="sections"></div>
+    </main>
+
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">SELIG HOTEL MOSHI · All prices in Tanzanian Shillings (TSh)</footer>
+
+
+    <!-- ===================== FLOATING CART BAR ===================== -->
+    <div class="cartbar">
+        <div>
+            <strong id="cartcount">0 items</strong>
+            <small id="carttotal">TSh 0</small>
+        </div>
+        <button onclick="openCart()">View order →</button>
+    </div>
+
+
+    <!-- ===================== ORDER DRAWER (POP-UP) ===================== -->
+    <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()">
+        <section class="drawer">
+
+            <div class="drawerhead">
+                <h2>Your order</h2>
+                <button class="close" onclick="closeCart()">✕</button>
+            </div>
+
+            <div id="cartitems"></div>
+
+            <div class="total">
+                <span>Total</span>
+                <span id="grandtotal">TSh 0</span>
+            </div>
+
+            <label class="field">
+                <span>Your name *</span>
+                <input id="customer" placeholder="Name" required>
+            </label>
+
+            <label class="field">
+                <span>Room or table number *</span>
+                <input id="room" placeholder="e.g. Room 12 / Table 4" required>
+            </label>
+
+            <label class="field">
+                <span>Special instructions (optional)</span>
+                <input id="instructions" placeholder="Any preferences or notes">
+            </label>
+
+            <button class="confirm" onclick="sendWhatsApp()">Confirm order on WhatsApp</button>
+
+            <p class="note">Your order summary will open in WhatsApp. Please press Send there to submit it to Selig Hotel. Prices shown are from the supplied menu PDF.</p>
+
+        </section>
+    </div>
+
+
+    <!-- All menu data, photos list and ordering logic live in script.js -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

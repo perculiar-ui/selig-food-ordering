@@ -1,0 +1,602 @@
+/* ==========================================================
+   COLOUR VARIABLES & BASE RESET
+   ========================================================== */
+
+:root {
+    --wine: #741b32;
+    --wine2: #981f3e;
+    --gold: #c6a36a;
+    --cream: #faf7f2;
+    --ink: #241b1d;
+    --muted: #786e6d;
+    --line: #eadfe0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* ==========================================================
+   TOP HEADER BAR
+   ========================================================== */
+
+.top {
+    background: var(--wine);
+    color: white;
+    padding: 15px max(22px,calc((100% - 1180px)/2));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-family: Georgia,serif;
+    font-size: 22px;
+    letter-spacing: .08em;
+}
+
+.brand small {
+    display: block;
+    font: 10px system-ui;
+    letter-spacing: .25em;
+    color: #e8cfae;
+    margin-top: 3px;
+}
+
+.top a {
+    color: white;
+    text-decoration: none;
+}
+
+/* ==========================================================
+   HERO BANNER  (hero background image goes here - see IMAGE POINT #1)
+   ========================================================== */
+
+.hero {
+    /* >>> IMAGE POINT #1 - HERO BACKGROUND IMAGE <<<
+       Put your photo path between the quotes in url(''),
+       for example:  url('images/hero.jpg')
+       The wine-coloured overlay (linear-gradient) stays on top of your photo. */
+    background:
+        linear-gradient(110deg, rgba(50,9,22,.88), rgba(116,27,50,.72)),
+        url('') center/cover;
+    min-height: 290px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: white;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font: clamp(36px,6vw,62px) Georgia,serif;
+    margin: 0 0 12px;
+}
+
+.hero p {
+    color: #f2e7e1;
+    margin: 0;
+}
+
+.goldline {
+    width: 65px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+/* ==========================================================
+   PAGE WRAPPER & MENU INTRO / SEARCH
+   ========================================================== */
+
+.wrap {
+    max-width: 1180px;
+    margin: auto;
+    padding: 30px 20px 120px;
+}
+
+.intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.intro h2 {
+    font: 30px Georgia,serif;
+    color: var(--wine);
+    margin: 0;
+}
+
+.intro p {
+    color: var(--muted);
+    margin: 7px 0 0;
+}
+
+.search {
+    width: min(300px,100%);
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+}
+
+/* ==========================================================
+   CATEGORY TABS
+   ========================================================== */
+
+.cats {
+    display: flex;
+    gap: 8px;
+    overflow: auto;
+    padding: 6px 0 18px;
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    z-index: 3;
+}
+
+.cat {
+    white-space: nowrap;
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--wine);
+    padding: 9px 13px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.cat.active,
+.cat:hover {
+    background: var(--wine);
+    color: white;
+    border-color: var(--wine);
+}
+
+/* ==========================================================
+   MENU SECTIONS & ITEM CARDS
+   ========================================================== */
+
+.section {
+    margin: 24px 0 32px;
+    scroll-margin-top: 72px;
+}
+
+.section h3 {
+    font: 24px Georgia,serif;
+    color: var(--wine);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 10px;
+    margin: 0 0 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+}
+
+.item {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.photo {
+    height: 120px;
+    background: #f1ece8;
+    border-bottom: 1px dashed #d6c8c5;
+    display: grid;
+    place-items: center;
+    color: #a69a96;
+    font-size: 11px;
+    letter-spacing: .08em;
+}
+
+/* >>> IMAGE POINT #2 - MENU ITEM PHOTOS (style) <<<
+   Photos you add in script.js (IMAGES list) are shown inside .photo.
+   This rule makes them fill the box neatly without stretching. */
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.itembody {
+    padding: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.price {
+    color: var(--wine);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+    margin-top: 5px;
+}
+
+.add {
+    border: 0;
+    background: var(--wine);
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 21px;
+    cursor: pointer;
+    flex: none;
+}
+
+.add:hover {
+    background: var(--wine2);
+}
+
+.empty {
+    color: var(--muted);
+    padding: 30px;
+}
+
+/* ==========================================================
+   FLOATING CART BAR
+   ========================================================== */
+
+.cartbar {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(600px,calc(100% - 28px));
+    background: var(--wine);
+    color: white;
+    border-radius: 16px;
+    padding: 13px 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 35px #3d14264a;
+    z-index: 5;
+}
+
+.cartbar button,
+.primary {
+    border: 0;
+    background: var(--gold);
+    color: #2a171b;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cartbar small {
+    display: block;
+    color: #f1dfe3;
+}
+
+/* ==========================================================
+   ORDER DRAWER (POP-UP)
+   ========================================================== */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #160b0dcc;
+    z-index: 10;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.overlay.show {
+    display: flex;
+}
+
+.drawer {
+    background: white;
+    width: min(680px,100%);
+    max-height: 92vh;
+    overflow: auto;
+    border-radius: 20px 20px 0 0;
+    padding: 22px;
+}
+
+.drawerhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.drawer h2 {
+    font: 27px Georgia,serif;
+    color: var(--wine);
+    margin: 0;
+}
+
+.close {
+    border: 0;
+    background: #f3edef;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+}
+
+.cartrow {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.qty button {
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 7px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--wine);
+    padding: 17px 0;
+}
+
+.field {
+    display: block;
+    margin: 12px 0;
+}
+
+.field span {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+}
+
+.confirm {
+    width: 100%;
+    background: #168b50;
+    color: white;
+    border: 0;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* ==========================================================
+   FOOTER & UTILITIES
+   ========================================================== */
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 30px;
+}
+
+.hidden {
+    display: none!important;
+}
+
+/* ==========================================================
+   RESPONSIVE: TABLETS / PHONES
+   ========================================================== */
+
+@media(max-width:760px) {
+    .grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .intro {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .photo {
+        height: 95px;
+    }
+
+    .itembody {
+        padding: 10px;
+    }
+
+    .name {
+        font-size: 13px;
+    }
+}
+
+@media(max-width:420px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .itembody {
+        align-items: flex-start;
+    }
+
+    .name {
+        font-size: 12px;
+    }
+
+    .price {
+        font-size: 13px;
+    }
+
+    .add {
+        width: 30px;
+        height: 30px;
+    }
+}
+/* ==========================================================
+   UPDATE: READABLE TEXT ON PHOTOS + HOVER TO REVEAL PHOTO
+   ----------------------------------------------------------
+   Paste this block at the VERY END of style.css.
+   It overrides the card rules above it, so nothing else
+   needs to be removed.
+   ========================================================== */
+
+/* ---------- Card: photo fills the whole card ---------- */
+.item {
+    position: relative;
+    isolation: isolate;
+    min-height: 385px;
+    background: #2a1a1d;
+}
+
+.photo {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    border-bottom: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+}
+
+/* ---------- Dark fade at the bottom so words are readable ---------- */
+.item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        to top,
+        rgba(20, 8, 10, .92) 0%,
+        rgba(20, 8, 10, .70) 35%,
+        rgba(20, 8, 10, .15) 70%,
+        rgba(20, 8, 10, 0) 100%
+    );
+    transition: opacity .35s ease;
+}
+
+/* ---------- Name and price: bright text with a soft shadow ---------- */
+.itembody {
+    position: relative;
+    z-index: 2;
+    align-items: flex-end;
+    padding: 13px;
+}
+
+.name {
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.price {
+    color: var(--gold);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+/* ---------- "+" button stays visible on any photo ---------- */
+.add {
+    border: 2px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .45);
+}
+
+/* ---------- Placeholder text (when no photo is set) ---------- */
+.photo:not(:has(img)) {
+    background: #3a2a2d;
+    color: #bfb3af;
+}
+
+/* ---------- HOVER (mouse / laptop): show the photo clearly ----------
+   Photo zooms slightly, the dark fade and the words fade away.
+   The "+" button stays so the guest can still order.
+   Move the mouse away and everything comes back.               */
+@media (hover: hover) {
+
+    .item:hover .photo img {
+        transform: scale(1.08);
+    }
+
+    .item:hover::after {
+        opacity: 0;
+    }
+
+    .item:hover .name,
+    .item:hover .price {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+/* ---------- Phones: slightly shorter cards ---------- */
+@media (max-width: 760px) {
+
+    .item {
+        min-height: 300px;
+    }
+
+    .itembody {
+        padding: 10px;
+    }
+}
