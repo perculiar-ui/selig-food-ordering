@@ -289,7 +289,7 @@ const IMAGES = {
     "Selig Beef Trouper": "",
 
     // ---------- Pizzas ----------
-    "Mexicana Pizza": "images/Pizzas/Mexicana pizza.jpeg",
+    "Mexicana Pizza": "images/Pizzas/Mexicana Pizza.jpeg",
     "Club Pizza": "images/Pizzas/club pizza.jpeg",
     "Chicken Pizza": "images/Pizzas/chicken pizza.jpg",
     "Margarita Pizza": "images/Pizzas/margarita pizza.jpg",
