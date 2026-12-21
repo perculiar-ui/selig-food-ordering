@@ -272,7 +272,7 @@ const IMAGES = {
     // ---------- Chicken & Seafood ----------
     "Chicken Stew": "images/chicken and seafood/chicken stew.jpg",
     "Local Chicken": "images/chicken and seafood/local chicken.jpeg",
-    "Chicken Nuggets": "images/chicken and seafood/chicken nuggets.jpg",
+    "Chicken Nuggets": "images/chicken and seafood/Chicken Nuggets.jpg",
     "Fish Fingers": "images/chicken and seafood/fish fingers.jpeg",
     "Butter Chicken": "images/chicken and seafood/butter chicken.jpg",
     "Fish Fillet": "images/chicken and seafood/fish fillet.jpeg",
